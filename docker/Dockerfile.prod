@@ -29,9 +29,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq-dev \
         libzip-dev \
         ca-certificates \
-    && docker-php-ext-install pdo pdo_pgsql zip opcache pcntl \
+    && docker-php-ext-install pdo pdo_pgsql zip pcntl \
     && rm -rf /var/lib/apt/lists/*
 
+# OPcache is built into PHP 8.5, so it is only configured here.
 # php.net's recommended production settings. validate_timestamps=0 means a code
 # change needs a container restart, which is correct for an immutable image
 # built per release.

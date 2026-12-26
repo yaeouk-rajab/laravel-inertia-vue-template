@@ -10,8 +10,14 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - Tag-driven release of the production `app` and `web` images, with an
   end-to-end smoke test that also runs in CI.
 
+### Security
+
+- Updated Laravel, Symfony, Carbon and vulnerable npm build tools.
+
 ### Fixed
 
+- The production image builds again: PHP 8.5 has OPcache built in, so it is no
+  longer passed to `docker-php-ext-install`.
 - The production image now includes `pcntl`, and the worker is stopped with
   SIGTERM, so a deployment lets the queue worker finish its job instead of
   killing it.
