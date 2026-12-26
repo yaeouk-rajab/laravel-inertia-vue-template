@@ -16,8 +16,8 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Fixed
 
-- The production image builds again: PHP 8.5 has OPcache built in, so it is no
-  longer passed to `docker-php-ext-install`.
+- The Docker images build again: they had moved to PHP 8.5, which the locked
+  Inertia version does not support. They use PHP 8.4, as CI does.
 - The production image now includes `pcntl`, and the worker is stopped with
   SIGTERM, so a deployment lets the queue worker finish its job instead of
   killing it.
