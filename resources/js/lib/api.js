@@ -10,7 +10,7 @@
  * `{ error: 'CODE', fields?: { field: ['message'] } }`.
  *
  * `csrfToken` is the `csrfToken` Inertia shared prop. fetch() does not go
- * through Inertia's axios instance, which would attach the equivalent header
+ * through Inertia's own HTTP client, which would attach the equivalent header
  * automatically.
  */
 export async function postJson(url, body, csrfToken) {

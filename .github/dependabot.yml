@@ -44,11 +44,6 @@ updates:
     directory: "/docker"
     schedule:
       interval: "weekly"
-    ignore:
-      # The PHP version must be one the locked packages and the CI matrix
-      # support. Raise it together with them.
-      - dependency-name: "php"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   # Service images pinned in docker-compose*.yml
   - package-ecosystem: "docker-compose"

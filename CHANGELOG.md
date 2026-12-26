@@ -14,10 +14,16 @@ loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 - Updated Laravel, Symfony, Carbon and vulnerable npm build tools.
 
+### Changed
+
+- Upgraded Inertia from 1 to 3 (`inertiajs/inertia-laravel` and
+  `@inertiajs/vue3`), and removed `axios`, which nothing uses any more. The page title tag is now
+  `<title data-inertia>`, and `config/inertia.php` points at `js/Pages`.
+
 ### Fixed
 
-- The Docker images build again: they had moved to PHP 8.5, which the locked
-  Inertia version does not support. They use PHP 8.4, as CI does.
+- The Docker images build again: they had moved to PHP 8.5, which Inertia 1 does
+  not support and which has OPcache built in. CI now tests PHP 8.5 too.
 - The production image now includes `pcntl`, and the worker is stopped with
   SIGTERM, so a deployment lets the queue worker finish its job instead of
   killing it.

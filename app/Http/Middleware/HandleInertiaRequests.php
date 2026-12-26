@@ -28,7 +28,7 @@ class HandleInertiaRequests extends Middleware
      * allow-list does not rely on that alone).
      *
      * `csrfToken` is for pages that POST with fetch() directly instead of
-     * Inertia's own axios instance, which would attach the equivalent
+     * Inertia's own HTTP client, which would attach the equivalent
      * XSRF-TOKEN header automatically.
      *
      * @return array<string, mixed>
