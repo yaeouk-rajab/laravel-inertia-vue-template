@@ -49,6 +49,9 @@ services:
   worker:
     image: starter-app-app-prod:latest
     command: ["php", "artisan", "queue:work", "--tries=3"]
+    # The image's stop signal is SIGQUIT, which suits PHP-FPM. The queue worker
+    # finishes its current job and exits on SIGTERM.
+    stop_signal: SIGTERM
     env_file: .env
     environment:
       - APP_ENV=production

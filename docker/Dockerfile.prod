@@ -1,7 +1,7 @@
 # Production images: PHP-FPM (`app`) behind Caddy (`web`).
 #
 #   app  PHP-FPM with the application code and compiled assets. No Node.js,
-#        npm or Playwright, and no test-only PHP extensions.
+#        npm or Playwright. `pcntl` lets the queue worker stop cleanly.
 #   web  Caddy: serves the compiled static assets and proxies PHP requests to
 #        `app` over FastCGI.
 #
@@ -29,7 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq-dev \
         libzip-dev \
         ca-certificates \
-    && docker-php-ext-install pdo pdo_pgsql zip opcache \
+    && docker-php-ext-install pdo pdo_pgsql zip opcache pcntl \
     && rm -rf /var/lib/apt/lists/*
 
 # php.net's recommended production settings. validate_timestamps=0 means a code
