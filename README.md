@@ -125,6 +125,29 @@ npm run build            # app bundle and widget bundle
 `worker` and a one-shot `migrate` job. Postgres and Redis are expected to be
 external; see the comments at the top of the file.
 
+## Releasing
+
+After CI has passed for a commit on `main`, push a tag `vX.Y.Z` (or
+`vX.Y.Z-rc.1`) on it. The release builds the production `app` and `web` images,
+smoke tests them together (`.github/scripts/smoke-test.sh` migrates, creates a
+user and logs in through Caddy, with the queue worker running), publishes those
+same images to `ghcr.io/<owner>/<repository>-app` and `-web`, and creates a
+GitHub Release with their digests, SBOMs and build provenance. An existing
+version is never overwritten. Run the migrations with the `app` image, as the
+`migrate` service in `docker-compose.prod.yml` does.
+
+The steps are in a shared workflow,
+[release-workflows](https://github.com/yaeouk-rajab/release-workflows), pinned
+to a commit in `.github/workflows/release.yml`. To stop depending on it, copy
+its `container-release.yml` into this repository and point `uses:` at the copy.
+
+The shared workflow signs the images, so verify with it as the signer:
+
+```bash
+gh attestation verify oci://ghcr.io/<owner>/<repository>-app@<digest> \
+  --repo <owner>/<repository> --signer-repo yaeouk-rajab/release-workflows
+```
+
 ## Project layout
 
 ```
